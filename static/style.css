@@ -1,0 +1,275 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090d19;
+    color: white;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #101729;
+    padding: 30px 20px;
+    border-right: 1px solid #25304a;
+}
+
+.sidebar h2 {
+    color: #a78bfa;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    color: #8993aa;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.side-menu {
+    margin-top: 55px;
+}
+
+.side-menu div {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    color: #aab3c8;
+}
+
+.side-menu .active {
+    background: #30265c;
+    color: white;
+}
+
+.business {
+    margin-top: 200px;
+    padding: 15px;
+    background: #19233a;
+    border-radius: 12px;
+    line-height: 2;
+}
+
+.business span {
+    font-size: 10px;
+    color: #a78bfa;
+}
+
+.business p {
+    color: #8993aa;
+    font-size: 12px;
+}
+
+.online {
+    color: #4ade80 !important;
+}
+
+.main {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263149;
+    padding-bottom: 25px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    color: #8993aa;
+    margin-top: 8px;
+}
+
+.status {
+    background: #15382e;
+    color: #4ade80;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.assistant,
+.conversation {
+    background: #111a2d;
+    border: 1px solid #293550;
+    border-radius: 18px;
+    padding: 30px;
+    min-height: 480px;
+}
+
+.assistant {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.orb {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 45px #7040d766;
+}
+
+.assistant h2 {
+    font-size: 23px;
+}
+
+.assistant p {
+    color: #8993aa;
+    margin: 12px 0 25px;
+}
+
+label {
+    margin-bottom: 10px;
+    color: #b8c2d8;
+}
+
+select,
+input {
+    background: #202b43;
+    color: white;
+    border: 1px solid #394967;
+    border-radius: 8px;
+    padding: 13px;
+    width: 100%;
+    outline: none;
+}
+
+button {
+    background: linear-gradient(100deg, #7c3aed, #4f46e5);
+    border: none;
+    padding: 14px 22px;
+    border-radius: 9px;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#status {
+    font-size: 12px;
+}
+
+/* Conversation panel */
+.conversation {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 170px);
+    min-height: 480px;
+    max-height: 750px;
+}
+
+.conversation h3 {
+    margin-bottom: 25px;
+    flex-shrink: 0;
+}
+
+/* Independent chat scrolling */
+#messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #6d55c5 #202b43;
+}
+
+#messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+#messages::-webkit-scrollbar-track {
+    background: #202b43;
+    border-radius: 10px;
+}
+
+#messages::-webkit-scrollbar-thumb {
+    background: #6d55c5;
+    border-radius: 10px;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.bot {
+    background: #202b43;
+}
+
+.user {
+    background: #392b69;
+    margin-left: 35px;
+}
+
+/* Fixed chat input at the bottom */
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+
+.input-area input {
+    min-width: 0;
+}
+
+.input-area button {
+    margin-top: 0;
+}
+
+/* Mobile layout */
+@media(max-width: 800px) {
+    .sidebar {
+        display: none;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .conversation {
+        height: 550px;
+        max-height: 75vh;
+        min-height: 400px;
+    }
+}

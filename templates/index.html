@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRISHTI - AI Voice Receptionist</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2>◉ DRISHTI</h2>
+            <p class="tagline">Your Voice. Your Language.</p>
+
+            <div class="side-menu">
+                <div class="active">◉ Voice Assistant</div>
+
+                <div>
+                    <a href="/dashboard" style="color: inherit; text-decoration: none;">
+                        ▦ Business Dashboard
+                    </a>
+                </div>
+
+                <div>◷ Order History</div>
+            </div>
+
+            <div class="business">
+                <span>DEMO BUSINESS</span>
+                <h3>Saanjh Kitchen & Company</h3>
+                <p>Demo Restaurant • Online</p>
+                <span class="online">● System Online</span>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header>
+                <div>
+                    <h1>Voice Assistant</h1>
+                    <p>Talk naturally. Let DRISHTI handle the rest.</p>
+                </div>
+
+                <div class="status">● AI READY</div>
+            </header>
+
+            <section class="workspace">
+
+                <div class="assistant">
+                    <div class="orb">◉</div>
+
+                    <h2>How can I help you?</h2>
+                    <p>I'm DRISHTI, your multilingual AI receptionist.</p>
+
+                    <label for="language">Choose your language</label>
+
+                    <select id="language">
+                        <option value="en-IN">English</option>
+                        <option value="te-IN">తెలుగు (Telugu)</option>
+                        <option value="hi-IN">हिन्दी (Hindi)</option>
+                    </select>
+
+                    <button id="micButton" onclick="startListening()">
+                        🎙 Start Speaking
+                    </button>
+
+                    <p id="status">Ready to listen</p>
+                </div>
+
+                <div class="conversation">
+                    <h3>Conversation</h3>
+
+                    <div id="messages">
+                        <div class="message bot">
+                            Welcome to Saanjh Kitchen & Company!
+                            How may I assist you today?
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <input id="textInput" placeholder="Or type your message...">
+                        <button onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+
+                <div class="order-panel">
+                    <h3>Confirm Your Order</h3>
+
+                    <input id="customerName" placeholder="Customer name">
+
+                    <input id="customerPhone" type="tel" placeholder="Phone number">
+
+                    <label for="orderItems">Select items and quantities</label>
+
+                    <input
+                        id="orderItems"
+                        placeholder="Example: 2 masala dosa, 1 coffee"
+                    >
+
+                    <p class="price-hint">
+                        Available: Idli ₹40 | Dosa ₹60 | Masala Dosa ₹80 |
+                        Veg Biryani ₹120 | Paneer Biryani ₹160 |
+                        Meals ₹100 | Coffee ₹30 | Tea ₹20
+                    </p>
+
+                    <button onclick="calculateTotal()">
+                        Calculate Total
+                    </button>
+
+                    <h3 id="calculatedTotal">Total: ₹0</h3>
+
+                    <button onclick="placeOrder()">Confirm Order</button>
+
+                    <p id="orderStatus"></p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
